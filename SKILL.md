@@ -1,0 +1,68 @@
+---
+name: prompt-routing
+description: Route coding tasks to minimal, human-structured, or expanded-constrained prompt posture based on task risk, ambiguity, and boundary sensitivity. Use when choosing how to frame a task before execution.
+---
+
+# Prompt Routing
+
+Use this skill to choose the prompt posture before starting a coding task.
+
+## Goal
+
+Select the lightest prompt posture that still protects correctness.
+
+## Posture selection
+
+### Minimal prompt
+
+Use for:
+
+- open-ended feature work
+- ordinary implementation tasks
+- exploratory debugging where the root cause is still unclear
+
+Keep the prompt short and natural. Do not over-specify the path.
+
+### Human-structured prompt
+
+Use for:
+
+- medium-complexity tasks
+- tasks that benefit from a little structure
+- tasks where you want guidance without over-constraining exploration
+
+Add the key constraints, expected checks, and desired output shape.
+
+### Expanded-constrained prompt
+
+Use for:
+
+- safety-sensitive work
+- boundary-sensitive work
+- calibrations, fallback logic, permissions, validation, or risk control
+- debug tasks where the failure mode is known and needs containment
+
+State the constraints explicitly and preserve validation steps.
+
+## Decision rule
+
+1. If the task is low-risk and exploratory, prefer `minimal prompt`.
+2. If the task is moderately complex, prefer `human-structured prompt`.
+3. If the task is risk-sensitive or boundary-sensitive, prefer `expanded-constrained prompt`.
+4. If the user already specified a prompt posture, obey it unless it is unsafe.
+
+## Output
+
+Return:
+
+- selected posture
+- one-line reason
+- whether the task should stay in that posture for the run
+
+## Guardrails
+
+- Do not turn every task into an expanded prompt.
+- Do not expand when the task still needs exploration.
+- Do not remove user intent.
+- Keep the routing decision separate from implementation work.
+

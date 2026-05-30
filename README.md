@@ -1,0 +1,47 @@
+# Prompt Routing Skill
+
+A lightweight skill for choosing the right prompt posture before a coding task starts.
+
+## What it does
+
+- `minimal_prompt` for open-ended or exploratory work
+- `human_structured_prompt` for medium-complexity tasks
+- `expanded_constrained_prompt` for safety-sensitive or boundary-sensitive tasks
+
+## Supported agents
+
+- Claude Code
+- Codex
+- OpenCode
+
+## Related project
+
+This skill is designed to pair with `causetrace`:
+
+- [causetrace](https://github.com/milkoor/causetrace) records and analyzes the resulting runtime morphology
+- `prompt-routing` selects the prompt posture before execution
+
+The two repositories are intended to reinforce each other:
+
+- `prompt-routing` improves the quality and consistency of task framing
+- `causetrace` measures how that framing changes execution traces
+
+## Install
+
+Run the bundled installer:
+
+```bash
+./install.sh
+```
+
+Or copy the skill into your agent's skills directory.
+
+## Files
+
+- `SKILL.md` - skill instructions
+- `agents/openai.yaml` - UI metadata
+- `install.sh` - installs the skill into local agent skill directories
+
+## License
+
+MIT

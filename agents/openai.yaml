@@ -1,0 +1,7 @@
+interface:
+  display_name: "Prompt Routing"
+  short_description: "Choose prompt posture for coding tasks"
+  default_prompt: "Use $prompt-routing to choose the right prompt posture for this coding task before execution."
+
+policy:
+  allow_implicit_invocation: true
