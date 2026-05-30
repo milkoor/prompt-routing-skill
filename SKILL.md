@@ -25,6 +25,15 @@ Use these labels when recording routed work:
 - `routed-prompt`
 - `causetrace-prompt-posture`
 
+## Lane Boundary
+
+This skill produces a workflow intervention lane, not a natural native prompt lane.
+
+- `direct-prompt native trace` is the native baseline
+- `routed-prompt trace` must stay separate from direct-native conclusions
+- `expanded prompt study trace` belongs in the controlled / intervention lane
+- `external trajectory` remains external
+
 ## Goal
 
 Select the lightest prompt posture that still protects correctness.

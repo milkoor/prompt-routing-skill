@@ -11,6 +11,15 @@ This skill was derived from `causetrace` research on prompt morphology in real d
 - `routed-prompt`
 - `causetrace-prompt-posture`
 
+## Lane Boundary
+
+This skill creates a workflow intervention lane.
+
+- `direct-prompt native trace` stays the native baseline
+- `routed-prompt trace` is not a natural prompt and should not be merged into direct-native conclusions
+- `expanded prompt study trace` belongs to the controlled / intervention lane
+- `external trajectory` stays separate
+
 ## What it does
 
 - `minimal_prompt` for open-ended or exploratory work
