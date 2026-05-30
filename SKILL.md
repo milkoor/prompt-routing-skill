@@ -7,6 +7,16 @@ description: Route coding tasks to minimal, human-structured, or expanded-constr
 
 Use this skill to choose the prompt posture before starting a coding task.
 
+## Origin
+
+This skill was extracted from the `causetrace` cross-project prompt morphology work.
+`causetrace` was used to observe how different prompt postures changed runtime traces in real projects, and this skill turns that research into a practical routing step.
+
+In practice:
+
+- `prompt-routing` chooses the prompt posture
+- `causetrace` measures the resulting morphology and helps validate whether the choice was useful
+
 ## Goal
 
 Select the lightest prompt posture that still protects correctness.
@@ -65,4 +75,3 @@ Return:
 - Do not expand when the task still needs exploration.
 - Do not remove user intent.
 - Keep the routing decision separate from implementation work.
-
