@@ -17,6 +17,14 @@ In practice:
 - `prompt-routing` chooses the prompt posture
 - `causetrace` measures the resulting morphology and helps validate whether the choice was useful
 
+## Labels
+
+Use these labels when recording routed work:
+
+- `prompt-routing`
+- `routed-prompt`
+- `causetrace-prompt-posture`
+
 ## Goal
 
 Select the lightest prompt posture that still protects correctness.

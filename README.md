@@ -5,6 +5,12 @@ A lightweight skill for choosing the right prompt posture before a coding task s
 This skill was derived from `causetrace` research on prompt morphology in real development workflows.
 `causetrace` measures the runtime effects; this skill applies the routing decision up front.
 
+## Labels
+
+- `prompt-routing`
+- `routed-prompt`
+- `causetrace-prompt-posture`
+
 ## What it does
 
 - `minimal_prompt` for open-ended or exploratory work
