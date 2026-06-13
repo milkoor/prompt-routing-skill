@@ -86,6 +86,46 @@ Return:
 - one-line reason
 - whether the task should stay in that posture for the run
 
+## Causetrace Integration
+
+This skill emits explicit, machine-readable intervention metadata so `causetrace` can classify routed-prompt traces into the `routed_prompt_intervention` lane without heuristic inference.
+
+When the routing decision is made, include this structured block in the output:
+
+```yaml
+causetrace_tags:
+  - prompt-routing
+  - routed-prompt
+  - causetrace-prompt-posture
+
+intervention_lane: routed_prompt_intervention
+intervention_evidence_level: strong
+intervention_evidence_source: prompt-routing-skill
+prompt_posture: <minimal_prompt | expanded_constrained_prompt | human_structured_prompt>
+routing_decision_id: <stable-id>
+selected_prompt_style: <style>
+routing_reason: <brief reason>
+```
+
+Example (expanded-constrained prompt for a safety-sensitive task):
+
+```yaml
+causetrace_tags:
+  - prompt-routing
+  - routed-prompt
+  - causetrace-prompt-posture
+
+intervention_lane: routed_prompt_intervention
+intervention_evidence_level: strong
+intervention_evidence_source: prompt-routing-skill
+prompt_posture: expanded_constrained_prompt
+routing_decision_id: route_20260613_a1b2c3
+selected_prompt_style: expanded_constrained_prompt
+routing_reason: boundary_sensitive_calibration
+```
+
+This metadata block is the auditable evidence that causetrace uses to place the session in `routed_prompt_intervention` lane. Without it, routed sessions are indistinguishable from native direct-prompt traces.
+
 ## Guardrails
 
 - Do not turn every task into an expanded prompt.

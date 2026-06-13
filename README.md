@@ -26,6 +26,28 @@ This skill creates a workflow intervention lane.
 - `human_structured_prompt` for medium-complexity tasks
 - `expanded_constrained_prompt` for safety-sensitive or boundary-sensitive tasks
 
+## Causetrace Integration
+
+This skill emits explicit `causetrace_tags` so `causetrace` can classify routed-prompt traces into the `routed_prompt_intervention` lane without heuristic inference.
+
+Each routing decision includes a structured metadata block:
+
+```
+causetrace_tags:
+  - prompt-routing
+  - routed-prompt
+  - causetrace-prompt-posture
+intervention_lane: routed_prompt_intervention
+intervention_evidence_level: strong
+intervention_evidence_source: prompt-routing-skill
+prompt_posture: <selected posture>
+routing_decision_id: <stable id>
+selected_prompt_style: <style>
+routing_reason: <brief reason>
+```
+
+This keeps the `routed_prompt_intervention` lane auditable and prevents heuristic lane contamination.
+
 ## Supported agents
 
 - Claude Code
